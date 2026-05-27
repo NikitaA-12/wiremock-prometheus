@@ -1,0 +1,13 @@
+services:
+  wiremock:
+    build: .
+    container_name: wiremock-prometheus
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./mappings:/home/wiremock/mappings
+      - ./__files:/home/wiremock/__files
+    command: >
+      --verbose
+      --extensions=com.rasklaad.wiremock.metrics.PrometheusMetricsExtension,com.rasklaad.wiremock.metrics.MetricsEndpointExtension
+    restart: unless-stopped
