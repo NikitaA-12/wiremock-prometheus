@@ -1,0 +1,2 @@
+New-Item extensions/.gitkeep -Force
+New-Item __files/.gitkeep -Force
